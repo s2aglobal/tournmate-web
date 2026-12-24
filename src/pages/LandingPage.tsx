@@ -282,8 +282,8 @@ export default function LandingPage() {
             </ul>
           </div>
           <div className="feature-phones fade-in-left">
-            <Phone src={`${SHOT}/draw-groups.webp`} alt="Group stage draw with teams in Group A and Group B" />
-            <Phone src={`${SHOT}/draw-knockout.webp`} alt="Knockout bracket with semi finals and final" />
+            <Phone src={`${SHOT}/bracket-rounds.webp`} alt="Knockout bracket tree with finished matches and winners moving on" />
+            <Phone src={`${SHOT}/bracket-final.webp`} alt="Bracket tree scrolled to the semi finals, final and champion slot" />
           </div>
         </div>
       </section>
