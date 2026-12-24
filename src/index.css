@@ -1101,3 +1101,38 @@ a { text-decoration: none; color: inherit; }
 }
 .wizard-buttons .btn-primary,
 .wizard-buttons .btn-outline { width: 100%; }
+
+/* ── Invite Page (/invite/:code) ───────────────────── */
+.invite-header h1 { text-align: left; font-size: 1.5rem; margin-bottom: 2px; }
+.invite-eyebrow {
+  font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+  color: var(--brand-purple); margin-bottom: 16px;
+}
+.invite-header { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+.invite-emoji {
+  font-size: 2.4rem; width: 64px; height: 64px; flex-shrink: 0; margin: 0 auto 12px;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(125,56,237,0.08); border-radius: 18px;
+}
+.invite-header .invite-emoji { margin: 0; }
+.invite-sport { font-size: 0.9rem; color: var(--gray-500); }
+.invite-facts { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+.invite-facts li { display: flex; gap: 10px; font-size: 0.95rem; color: var(--dark-navy); }
+.invite-spots { font-weight: 600; color: var(--success); }
+.invite-spots.full { color: var(--gray-600); }
+.invite-host {
+  display: flex; align-items: center; gap: 12px; padding: 12px 14px; margin-bottom: 24px;
+  background: var(--gray-50); border-radius: 14px; font-size: 0.92rem; color: var(--gray-600);
+}
+.invite-host strong { color: var(--dark-navy); }
+.invite-host-avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--gray-100); flex-shrink: 0; }
+.invite-open { display: block; text-align: center; }
+.invite-card .store-buttons { justify-content: center; }
+.invite-hint { font-size: 0.85rem; color: var(--gray-500); text-align: center; margin: 20px 0 10px; }
+.invite-code { justify-content: space-between; }
+.invite-code-text { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 1.05rem; letter-spacing: 0.08em; }
+.invite-code-action { font-size: 0.85rem; color: var(--brand-purple); }
+.invite-version { font-size: 0.75rem; color: var(--gray-400); text-align: center; margin-top: 16px; }
+@media (max-width: 480px) {
+  .auth-card.invite-card { padding: 32px 22px; }
+}
