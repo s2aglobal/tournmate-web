@@ -328,6 +328,55 @@ export default function LandingPage() {
         </div>
       </section>
 
+      {/* Private sessions: how-to guide (linked as /#private-sessions) */}
+      <section className="feature-section dark private-guide" id="private-sessions">
+        <div className="container">
+          <div className="section-header fade-in">
+            <div className="feature-label purple">Private Sessions</div>
+            <h2>Play With Your Group.</h2>
+            <p>
+              Already play with the same crew every week? Post a private Open Play
+              session. It stays out of the public list, and only people you invite
+              can see and join.
+            </p>
+          </div>
+          <ol className="guide-steps">
+            <li className="guide-step fade-in">
+              <Phone src={`${SHOT}/private-post.webp`} alt="Post Session with Who can join set to Private" />
+              <div className="guide-caption">
+                <span className="step-number">1</span>
+                <h3>Choose Private</h3>
+                <p>Play › Open Play › Post a Session. Under “Who can join?” pick Private.</p>
+              </div>
+            </li>
+            <li className="guide-step fade-in">
+              <Phone src={`${SHOT}/private-invite.webp`} alt="Private session with invite code, Share invite link and Invite players" />
+              <div className="guide-caption">
+                <span className="step-number">2</span>
+                <h3>Invite Your Group</h3>
+                <p>Share the invite link or code in any chat, or invite players you’ve played with.</p>
+              </div>
+            </li>
+            <li className="guide-step fade-in">
+              <Phone src={`${SHOT}/private-code.webp`} alt="Have an invite code sheet explaining private sessions" />
+              <div className="guide-caption">
+                <span className="step-number">3</span>
+                <h3>Friends Join</h3>
+                <p>They tap the link, or enter the code under “Have an invite code?” in Open Play.</p>
+              </div>
+            </li>
+            <li className="guide-step fade-in">
+              <Phone src={`${SHOT}/private-list.webp`} alt="Open Play list showing a session with a Private badge" />
+              <div className="guide-caption">
+                <span className="step-number">4</span>
+                <h3>Only Your Group Sees It</h3>
+                <p>The session shows a Private badge for members. Reset the link or remove a player anytime.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
       {/* Court Finder */}
       <section className="feature-section light">
         <div className="feature-inner reversed">

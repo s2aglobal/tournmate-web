@@ -1136,3 +1136,24 @@ a { text-decoration: none; color: inherit; }
 @media (max-width: 480px) {
   .auth-card.invite-card { padding: 32px 22px; }
 }
+
+/* Private sessions guide */
+.private-guide .section-header { text-align: center; max-width: 640px; margin: 0 auto 48px; }
+.private-guide .section-header p { color: rgba(255, 255, 255, 0.72); }
+.guide-steps {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px;
+}
+.guide-step { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 20px; }
+.guide-step .phone-mockup { width: 100%; max-width: 230px; }
+.guide-caption { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.guide-caption .step-number { width: 36px; height: 36px; font-size: 1rem; margin: 0 0 4px; }
+.guide-caption h3 { font-size: 1.05rem; margin: 0; }
+.guide-caption p { font-size: 0.92rem; line-height: 1.5; margin: 0; color: rgba(255, 255, 255, 0.72); }
+@media (max-width: 960px) {
+  .guide-steps { grid-template-columns: repeat(2, 1fr); row-gap: 44px; }
+}
+@media (max-width: 480px) {
+  .guide-steps { gap: 16px; row-gap: 36px; }
+  .guide-step .phone-mockup { max-width: 160px; }
+}
