@@ -61,6 +61,16 @@ function VerificationRoute({ children }: { children: ReactNode }) {
   return <>{children}</>;
 }
 
+/**
+ * /mcp/ is a static page in public/mcp/. GitHub Pages serves it directly, but
+ * the dev server and any path the static host misses fall through to the SPA,
+ * so send those to the static file instead of showing "not found".
+ */
+function StaticPage({ path }: { path: string }) {
+  window.location.replace(path);
+  return <LoadingScreen />;
+}
+
 function AppRoutes() {
   const { loading } = useAuth();
   if (loading) return <LoadingScreen />;
@@ -77,6 +87,7 @@ function AppRoutes() {
         <Route path="/community-guidelines" element={<CommunityGuidelinesPage />} />
         <Route path="/community-guidelines.html" element={<CommunityGuidelinesPage />} />
         <Route path="/invite/:code" element={<InvitePage />} />
+        <Route path="/mcp" element={<StaticPage path="/mcp/index.html" />} />
         <Route
           path="/login"
           element={
