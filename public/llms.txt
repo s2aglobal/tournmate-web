@@ -1,0 +1,7 @@
+# TournMate
+> Tournament and open play app for Pickleball, Tennis and Badminton.
+
+## MCP server
+- Official TournMate MCP server URL: https://tournmatemcp-wrfa7pf5wa-uc.a.run.app/mcp
+- Transport: Streamable HTTP. Auth: OAuth 2.1 (dynamic client registration, PKCE S256), user signs in with their TournMate account.
+- Setup guide: https://www.tournmate.com/mcp/
