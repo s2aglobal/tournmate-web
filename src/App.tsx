@@ -13,6 +13,7 @@ import ProfileSetupPage from "./pages/ProfileSetupPage";
 import DashboardPage from "./pages/DashboardPage";
 import ProfilePage from "./pages/ProfilePage";
 import InvitePage from "./pages/InvitePage";
+import CoachPage from "./pages/CoachPage";
 import type { ReactNode } from "react";
 
 function LoadingScreen() {
@@ -77,6 +78,7 @@ function AppRoutes() {
         <Route path="/community-guidelines" element={<CommunityGuidelinesPage />} />
         <Route path="/community-guidelines.html" element={<CommunityGuidelinesPage />} />
         <Route path="/invite/:code" element={<InvitePage />} />
+        <Route path="/coach/:code" element={<CoachPage />} />
         <Route
           path="/login"
           element={

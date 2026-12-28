@@ -122,3 +122,53 @@ export function inviteErrorMessage(err: unknown, fallback = "Could not load this
   if (reason && INVITE_ERROR_MESSAGES[reason]) return INVITE_ERROR_MESSAGES[reason];
   return callableErrorMessage(err, fallback);
 }
+
+// ── My Family: coach notes by link ───────────────────────────────────────
+
+/**
+ * `previewCoachLink` result. Only the kid's public name ("Maya R."), the
+ * sport and the link's state: never the parent, birth year or other notes.
+ */
+export interface CoachLinkPreview {
+  kidName: string;
+  sport: string;
+  /** Set once the first note is sent: the link belongs to this coach. */
+  coachName: string | null;
+  notesLeft: number;
+  /** Epoch milliseconds. */
+  expiresAt: number;
+}
+
+/** Strips a pasted code / /coach/ link down to the bare code. */
+export function normalizeCoachCode(raw: string): string {
+  const fromLink = raw.match(/\/coach\/([^/?#\s]+)/i);
+  return (fromLink ? fromLink[1] : raw).replace(/[^a-z0-9]/gi, "").toUpperCase();
+}
+
+/** Works signed out (the coach has no account). */
+export async function previewCoachLink(code: string): Promise<CoachLinkPreview> {
+  const fn = httpsCallable<{ code: string }, CoachLinkPreview>(functions, "previewCoachLink");
+  return (await fn({ code: normalizeCoachCode(code) })).data;
+}
+
+/** Sends one note; it waits for the parent's OK. Works signed out. */
+export async function sendCoachNote(code: string, coachName: string, text: string): Promise<{ notesLeft: number }> {
+  const fn = httpsCallable<{ code: string; coachName: string; text: string }, { notesLeft: number }>(functions, "sendCoachNote");
+  return (await fn({ code: normalizeCoachCode(code), coachName, text })).data;
+}
+
+export const COACH_ERROR_MESSAGES: Record<string, string> = {
+  COACH_LINK_INVALID: "This link doesn't work. Check it with the parent who sent it.",
+  COACH_LINK_EXPIRED: "This link has expired. Ask the parent for a new one.",
+  COACH_LINK_STOPPED: "This link was turned off by the parent.",
+  COACH_LINK_FULL: "This link has already been used for 5 notes. Ask the parent for a new one.",
+  NOTE_TEXT_REJECTED: "Please remove links, emails, phone numbers or bad words from the note.",
+  RATE_LIMITED: "Too many tries. Please wait a minute and try again.",
+};
+
+/** Friendly message for a coach-link error (COACH_NAME_LOCKED / INVALID_NAME keep the server's text). */
+export function coachErrorMessage(err: unknown, fallback = "Something went wrong. Please try again."): string {
+  const reason = callableErrorReason(err);
+  if (reason && COACH_ERROR_MESSAGES[reason]) return COACH_ERROR_MESSAGES[reason];
+  return callableErrorMessage(err, fallback);
+}
