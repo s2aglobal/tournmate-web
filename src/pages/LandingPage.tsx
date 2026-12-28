@@ -491,6 +491,24 @@ export default function LandingPage() {
         </div>
       </section>
 
+      {/* AI assistants (MCP) */}
+      <section className="ai-band">
+        <div className="ai-band-inner fade-in">
+          <div className="ai-band-text">
+            <div className="ai-band-label">New: AI assistants</div>
+            <h2>Just ask your AI assistant.</h2>
+            <p>
+              Connect TournMate to Muse, ChatGPT or Claude, then find, host and join
+              open play and tournaments by asking. Sign in once with your TournMate
+              account.
+            </p>
+          </div>
+          <a href="/mcp/" className="ai-band-cta">
+            How to connect
+          </a>
+        </div>
+      </section>
+
       {/* Android */}
       <section className="android-banner">
         <div className="android-banner-inner fade-in">
