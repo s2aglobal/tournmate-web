@@ -13,7 +13,8 @@ import ProfileSetupPage from "./pages/ProfileSetupPage";
 import DashboardPage from "./pages/DashboardPage";
 import ProfilePage from "./pages/ProfilePage";
 import InvitePage from "./pages/InvitePage";
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
+import { captureMcpReturn, pendingMcpReturn, returnToMcp } from "./services/mcpReturn";
 
 function LoadingScreen() {
   return (
@@ -42,11 +43,19 @@ function ProfileGate({ children }: { children: ReactNode }) {
   return <>{children}</>;
 }
 
+/** Send a signed-in player back to the AI-assistant connect page. */
+function McpBounce() {
+  useEffect(() => { returnToMcp(); }, []);
+  return <LoadingScreen />;
+}
+
 /** Redirect already-authenticated users away from login. */
 function RedirectIfAuthenticated({ children }: { children: ReactNode }) {
   const { user, player, loading, playerLoading } = useAuth();
   if (loading || playerLoading) return <LoadingScreen />;
   if (user && needsEmailVerification(user)) return <Navigate to="/verify-email" replace />;
+  // Already has a full profile and came from the AI-assistant connect page: send them back.
+  if (user && player && pendingMcpReturn()) return <McpBounce />;
   if (user && player) return <Navigate to="/dashboard" replace />;
   if (user && !player) return <Navigate to="/profile-setup" replace />;
   return <>{children}</>;
@@ -73,6 +82,9 @@ function StaticPage({ path }: { path: string }) {
 
 function AppRoutes() {
   const { loading } = useAuth();
+  // Remember the AI-assistant connect page if we were sent here from it
+  // (runs once, before any route renders).
+  useState(() => { captureMcpReturn(); return true; });
   if (loading) return <LoadingScreen />;
 
   return (
