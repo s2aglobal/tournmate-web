@@ -12,7 +12,7 @@ import {
 import { useAuth } from "../hooks/useAuth";
 import { getMyPlayer } from "../services/api";
 import { auth } from "../services/firebase";
-import { pendingMcpReturn, returnToMcp } from "../services/mcpReturn";
+import { isAllowedMcpReturn, pendingMcpReturn, returnToMcp } from "../services/mcpReturn";
 
 type Tab = "login" | "signup";
 
@@ -22,7 +22,8 @@ export default function LoginPage() {
   // ?mode=signup opens the Sign Up tab (used by the AI-assistant connect page).
   const [tab, setTab] = useState<Tab>(() =>
     new URLSearchParams(window.location.search).get("mode") === "signup" ? "signup" : "login");
-  const fromMcp = !!pendingMcpReturn() || new URLSearchParams(window.location.search).has("mcp_return");
+  // Only show the hand-off banner for a real TournMate connect page, never for any ?mcp_return value.
+  const fromMcp = !!pendingMcpReturn() || isAllowedMcpReturn(new URLSearchParams(window.location.search).get("mcp_return"));
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
