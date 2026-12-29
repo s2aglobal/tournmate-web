@@ -361,8 +361,8 @@ export default function PrivacyPage() {
         <ul>
           <li>
             A record of each connection (the assistant&apos;s name, the permissions
-            you approved and a hashed sign-in token). Access tokens last 15
-            minutes, and a connection lasts up to 30 days before you sign in again.
+            you approved and a hashed sign-in token). Access tokens last 1
+            hour, and a connection lasts up to 30 days before you sign in again.
           </li>
           <li>
             A short activity log of which actions the assistant used and whether
