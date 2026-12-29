@@ -3,7 +3,7 @@ export default function PrivacyPage() {
     <main className="legal-page">
       <h1>Privacy Policy</h1>
       <p className="legal-meta">
-        Effective Date: April 1, 2026 &nbsp;|&nbsp; Last Updated: December 28, 2026
+        Effective Date: April 1, 2026 &nbsp;|&nbsp; Last Updated: December 29, 2026
       </p>
 
       <div className="legal-content">
@@ -370,14 +370,25 @@ export default function PrivacyPage() {
             contain your conversations with the assistant.
           </li>
           <li>Drafts of sessions or tournaments the assistant prepared, kept for 7 days.</li>
+          <li>
+            Results of actions the assistant took, kept for 30 days so a repeated
+            request is not carried out twice.
+          </li>
+          <li>
+            Your IP address, kept for a few minutes only, to limit sign-in
+            attempts and protect against abuse.
+          </li>
         </ul>
         <h3>Disconnecting</h3>
         <p>
-          You can disconnect at any time from your assistant&apos;s settings, or
-          email us at{" "}
+          You can disconnect at any time from your assistant&apos;s settings.
+          Depending on the assistant, removing it there may not end the
+          connection on our side right away; it ends on its own within 30 days,
+          or email us at{" "}
           <a href="mailto:contact@s2agloballlc.com">contact@s2agloballlc.com</a> and
-          we will end the connection. Deleting your TournMate account ends every
-          connection at once and deletes the records above.
+          we will end it immediately. When you delete your TournMate account, we
+          end your assistant connections and delete the records above within 30
+          days.
         </p>
 
         <h2>14. Changes to This Policy</h2>
