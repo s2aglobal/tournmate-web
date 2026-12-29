@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "build:dev": "tsc -b && vite build --mode development && vite build --ssr scripts/prerender.tsx --outDir dist-ssr --mode development && node scripts/static-routes.mjs",
     "deploy:dev": "npm run build:dev && firebase deploy --only hosting -P dev",
-    "deploy:prod": "npm run build && firebase deploy --only hosting -P prod"
+    "deploy:prod": "npm run build && firebase deploy --only hosting -P prod",
+    "test:mcp-return": "node --experimental-strip-types --test scripts/test/mcpReturn.test.ts"
   },
   "dependencies": {
     "firebase": "^11.0.0",

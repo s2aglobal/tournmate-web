@@ -6,18 +6,31 @@
  * sign up and finish profile setup as usual (email check + 13+ date of birth),
  * then we send them back to finish connecting.
  *
- * Only the TournMate connect page is accepted as a return address, so this
- * can never be used to bounce people to another site.
+ * Only the TournMate connect page of the same project is accepted as a return
+ * address, so this can never be used to bounce people to another site.
  */
 const KEY = "tournmate.mcpReturn";
 const MAX_AGE_MS = 60 * 60 * 1000; // 1 hour
-const ALLOWED_HOSTS = new Set(["mcp.tournmate.com"]);
+const PROD_MCP_HOSTS = ["mcp.tournmate.com"];
+const DEV_MCP_HOSTS = ["tournmate-mcp-dev.web.app"];
+
+/**
+ * Connect pages this build may send people back to: only the MCP server of the
+ * same Firebase project (dev site to dev connect page, prod to prod). Override
+ * with VITE_MCP_RETURN_HOSTS (comma-separated) if the dev MCP host changes.
+ */
+function allowedHosts(): Set<string> {
+  const env = (import.meta as { env?: Record<string, string | undefined> }).env ?? {};
+  const fromEnv = (env.VITE_MCP_RETURN_HOSTS ?? "").split(",").map((h) => h.trim().toLowerCase()).filter(Boolean);
+  if (fromEnv.length) return new Set(fromEnv);
+  return new Set(env.VITE_FIREBASE_PROJECT_ID === "tournmate-dev" ? DEV_MCP_HOSTS : PROD_MCP_HOSTS);
+}
 
 export function isAllowedMcpReturn(raw: string | null | undefined): raw is string {
   if (!raw) return false;
   try {
     const u = new URL(raw);
-    return u.protocol === "https:" && ALLOWED_HOSTS.has(u.hostname) && !u.port &&
+    return u.protocol === "https:" && allowedHosts().has(u.hostname) && !u.port &&
       !u.username && !u.password && u.pathname === "/authorize";
   } catch {
     return false;
