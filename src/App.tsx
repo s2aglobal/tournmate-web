@@ -1,6 +1,6 @@
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { AuthProvider, useAuth } from "./hooks/useAuth";
-import { needsEmailVerification } from "./services/auth";
+import { needsEmailVerification, signOut } from "./services/auth";
 import Navbar from "./components/layout/Navbar";
 import Footer from "./components/layout/Footer";
 import LandingPage from "./pages/LandingPage";
@@ -13,7 +13,8 @@ import ProfileSetupPage from "./pages/ProfileSetupPage";
 import DashboardPage from "./pages/DashboardPage";
 import ProfilePage from "./pages/ProfilePage";
 import InvitePage from "./pages/InvitePage";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
+import { captureMcpReturn, pendingMcpReturn, returnToMcp } from "./services/mcpReturn";
 
 function LoadingScreen() {
   return (
@@ -42,11 +43,51 @@ function ProfileGate({ children }: { children: ReactNode }) {
   return <>{children}</>;
 }
 
+/**
+ * Already signed in here and came from the AI-assistant connect page. Don't send
+ * them back automatically: this browser may be signed in to a different account
+ * than the one they used on the connect page, which would just loop.
+ */
+function McpContinue() {
+  const { user, player } = useAuth();
+  const [busy, setBusy] = useState(false);
+  async function switchAccount() {
+    setBusy(true);
+    await signOut().catch(() => {});
+    setBusy(false);
+  }
+  return (
+    <div className="auth-page">
+      <div className="auth-card" style={{ textAlign: "center" }}>
+        <h1>Connect your AI assistant</h1>
+        <p className="auth-subtitle">You're signed in to TournMate as</p>
+        <p style={{ fontWeight: 700, color: "var(--dark-navy)", fontSize: "1.05rem", marginBottom: 8 }}>
+          {player?.name || user?.email || "your account"}
+        </p>
+        {player?.name && user?.email && (
+          <p style={{ fontSize: "0.9rem", color: "var(--gray-500)", marginBottom: 8 }}>{user.email}</p>
+        )}
+        <p style={{ fontSize: "0.9rem", color: "var(--gray-500)", margin: "16px 0 24px", lineHeight: 1.6 }}>
+          Use the same account on the connect page to finish connecting.
+        </p>
+        <button className="btn-primary" style={{ marginBottom: 12 }} onClick={() => { returnToMcp(); }}>
+          Continue connecting
+        </button>
+        <button type="button" className="btn-text" disabled={busy} onClick={switchAccount}>
+          Use a different account
+        </button>
+      </div>
+    </div>
+  );
+}
+
 /** Redirect already-authenticated users away from login. */
 function RedirectIfAuthenticated({ children }: { children: ReactNode }) {
   const { user, player, loading, playerLoading } = useAuth();
   if (loading || playerLoading) return <LoadingScreen />;
   if (user && needsEmailVerification(user)) return <Navigate to="/verify-email" replace />;
+  // Already has a full profile and came from the AI-assistant connect page: offer to go back.
+  if (user && player && pendingMcpReturn()) return <McpContinue />;
   if (user && player) return <Navigate to="/dashboard" replace />;
   if (user && !player) return <Navigate to="/profile-setup" replace />;
   return <>{children}</>;
@@ -73,6 +114,9 @@ function StaticPage({ path }: { path: string }) {
 
 function AppRoutes() {
   const { loading } = useAuth();
+  // Remember the AI-assistant connect page if we were sent here from it
+  // (runs once, before any route renders).
+  useState(() => { captureMcpReturn(); return true; });
   if (loading) return <LoadingScreen />;
 
   return (

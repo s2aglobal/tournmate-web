@@ -11,6 +11,7 @@ import { uploadProfilePhoto } from "../services/profilePhotos";
 import PlayerAvatar from "../components/shared/PlayerAvatar";
 import { PersonIcon, PhotoIcon } from "../components/shared/icons";
 import InfoTip from "../components/shared/InfoTip";
+import { pendingMcpReturn, returnToMcp } from "../services/mcpReturn";
 import AvatarSheet from "../components/shared/AvatarSheet";
 
 
@@ -197,6 +198,9 @@ export default function ProfileSetupPage() {
   function goToDashboard() {
     navigate("/dashboard");
   }
+
+  // Came from the AI-assistant connect page (mcp.tournmate.com).
+  const mcpReturn = step === "success" ? pendingMcpReturn() : null;
 
   // ── Step 1: Profile Info ────────────────────────────
   if (step === "profile") {
@@ -495,18 +499,39 @@ export default function ProfileSetupPage() {
         <p style={{ fontWeight: 700, fontSize: "1.2rem", color: "var(--dark-navy)" }}>
           {name}
         </p>
-        <p className="auth-subtitle" style={{ marginTop: 24, marginBottom: 16 }}>
-          Get the app to join tournaments and open play.
-        </p>
-        <StoreButtons ios={iosStoreURL} android={androidStoreURL} />
-        <button
-          type="button"
-          className="btn-primary"
-          style={{ marginTop: 24 }}
-          onClick={goToDashboard}
-        >
-          Go to Dashboard
-        </button>
+        {mcpReturn ? (
+          <>
+            <p className="auth-subtitle" style={{ marginTop: 24, marginBottom: 16 }}>
+              Your account is ready. Go back and sign in to finish connecting your AI assistant.
+            </p>
+            <button
+              type="button"
+              className="btn-primary"
+              onClick={() => { if (!returnToMcp()) goToDashboard(); }}
+            >
+              Continue connecting
+            </button>
+            <p className="auth-subtitle" style={{ marginTop: 24, marginBottom: 16 }}>
+              Get the app to join tournaments and open play.
+            </p>
+            <StoreButtons ios={iosStoreURL} android={androidStoreURL} />
+          </>
+        ) : (
+          <>
+            <p className="auth-subtitle" style={{ marginTop: 24, marginBottom: 16 }}>
+              Get the app to join tournaments and open play.
+            </p>
+            <StoreButtons ios={iosStoreURL} android={androidStoreURL} />
+            <button
+              type="button"
+              className="btn-primary"
+              style={{ marginTop: 24 }}
+              onClick={goToDashboard}
+            >
+              Go to Dashboard
+            </button>
+          </>
+        )}
       </div>
     </div>
   );

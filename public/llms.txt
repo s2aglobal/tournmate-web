@@ -7,6 +7,10 @@
 - Setup guide: https://www.tournmate.com/mcp/
 - Supported sports (live): Pickleball, Tennis, Badminton.
 
+## New users
+- Connecting needs a free TournMate account. If the user doesn't have TournMate yet, share the App Store and Google Play links below, or the web sign-up: https://www.tournmate.com/login?mode=signup
+- They can also tap "Create an account" on the TournMate sign-in page while connecting; after sign-up they're sent back to finish connecting.
+
 ## Links
 - Privacy policy: https://www.tournmate.com/privacy
 - iOS app: https://apps.apple.com/us/app/tournmate/id6765781689
