@@ -282,6 +282,26 @@ a { text-decoration: none; color: inherit; }
 .feature-phones .phone-mockup:nth-child(2) { transform: translateY(-20px); }
 
 /* ── How It Works ──────────────────────────────────── */
+.ai-band { padding: 0 24px 96px; background: var(--white); }
+.ai-band-inner {
+  max-width: 900px; margin: 0 auto; padding: 36px 48px; border-radius: 24px;
+  display: flex; align-items: center; gap: 32px;
+  background: linear-gradient(135deg, rgba(125,56,237,0.08), rgba(125,56,237,0.02));
+  border: 1px solid rgba(125,56,237,0.18);
+}
+.ai-band-text { flex: 1; }
+.ai-band-label { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--brand-purple); margin-bottom: 8px; }
+.ai-band h2 { font-size: clamp(1.5rem, 2.5vw, 2rem); font-weight: 800; letter-spacing: -0.02em; color: var(--dark-navy); margin-bottom: 8px; }
+.ai-band p { font-size: 1rem; color: var(--gray-500); line-height: 1.6; }
+.ai-band-cta {
+  flex-shrink: 0; padding: 14px 26px; border-radius: 999px; font-weight: 700; text-decoration: none;
+  background: var(--brand-purple); color: white; box-shadow: 0 4px 20px rgba(125,56,237,0.25);
+}
+.ai-band-cta:hover { filter: brightness(1.08); }
+@media (max-width: 768px) {
+  .ai-band { padding: 0 16px 64px; }
+  .ai-band-inner { flex-direction: column; align-items: flex-start; padding: 28px 24px; gap: 20px; }
+}
 .how-it-works { padding: 120px 24px; background: var(--white); text-align: center; }
 .how-it-works .section-header { margin-bottom: 72px; }
 .how-it-works .section-header h2 {
@@ -1135,6 +1155,27 @@ a { text-decoration: none; color: inherit; }
 .invite-version { font-size: 0.75rem; color: var(--gray-400); text-align: center; margin-top: 16px; }
 @media (max-width: 480px) {
   .auth-card.invite-card { padding: 32px 22px; }
+}
+
+/* Private sessions guide */
+.private-guide .section-header { text-align: center; max-width: 640px; margin: 0 auto 48px; }
+.private-guide .section-header p { color: rgba(255, 255, 255, 0.72); }
+.guide-steps {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px;
+}
+.guide-step { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 20px; }
+.guide-step .phone-mockup { width: 100%; max-width: 230px; }
+.guide-caption { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.guide-caption .step-number { width: 36px; height: 36px; font-size: 1rem; margin: 0 0 4px; }
+.guide-caption h3 { font-size: 1.05rem; margin: 0; }
+.guide-caption p { font-size: 0.92rem; line-height: 1.5; margin: 0; color: rgba(255, 255, 255, 0.72); }
+@media (max-width: 960px) {
+  .guide-steps { grid-template-columns: repeat(2, 1fr); row-gap: 44px; }
+}
+@media (max-width: 480px) {
+  .guide-steps { gap: 16px; row-gap: 36px; }
+  .guide-step .phone-mockup { max-width: 160px; }
 }
 
 /* Coach note page (/coach/:code) */

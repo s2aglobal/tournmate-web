@@ -7,6 +7,7 @@ import {
 } from "../services/auth";
 import { signOut } from "../services/auth";
 import { useAuth } from "../hooks/useAuth";
+import { pendingMcpReturn } from "../services/mcpReturn";
 
 export default function EmailVerificationPage() {
   const navigate = useNavigate();
@@ -78,6 +79,12 @@ export default function EmailVerificationPage() {
           Click the link in the email to verify your account, then come back here
           and tap the button below.
         </p>
+        {pendingMcpReturn() && (
+          <div className="alert success" style={{ textAlign: "left" }}>
+            Connecting an AI assistant? Open the email on this device, then come back to
+            this tab. After your profile is set up we'll take you back to finish connecting.
+          </div>
+        )}
 
         {error && <div className="alert error">{error}</div>}
         {info && <div className="alert success">{info}</div>}

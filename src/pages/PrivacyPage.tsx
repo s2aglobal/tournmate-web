@@ -3,7 +3,7 @@ export default function PrivacyPage() {
     <main className="legal-page">
       <h1>Privacy Policy</h1>
       <p className="legal-meta">
-        Effective Date: April 1, 2026 &nbsp;|&nbsp; Last Updated: November 17, 2026
+        Effective Date: April 1, 2026 &nbsp;|&nbsp; Last Updated: December 29, 2026
       </p>
 
       <div className="legal-content">
@@ -203,6 +203,11 @@ export default function PrivacyPage() {
             courts).
           </li>
           <li>
+            <strong>AI assistants you connect:</strong> If you choose to connect
+            an AI assistant to your account, we share with it the information
+            needed to answer your requests, as described in Section 13.
+          </li>
+          <li>
             <strong>Legal Requirements:</strong> If required by law, regulation,
             or legal process.
           </li>
@@ -314,14 +319,86 @@ export default function PrivacyPage() {
           , and we encourage you to review them.
         </p>
 
-        <h2>13. Changes to This Policy</h2>
+        <h2 id="ai-assistants">13. AI Assistant Connections</h2>
+        <p>
+          You can choose to connect TournMate to an AI assistant, such as Muse,
+          ChatGPT or Claude, through our official MCP server (see{" "}
+          <a href="/mcp/">tournmate.com/mcp</a>). This is optional and off until
+          you connect an assistant yourself, sign in with your TournMate account
+          and approve the connection.
+        </p>
+        <h3>What the assistant can see and do</h3>
+        <ul>
+          <li>
+            Only what you could see and do yourself in the App, limited to the
+            permissions you approve: your name, preferred sport and activity;
+            sessions and tournaments you host or joined; and public sessions,
+            tournaments and courts. When you ask, it can host, join, change or
+            cancel sessions and tournaments, update your preferred sport and send
+            feedback or a sportsmanship review for you.
+          </li>
+          <li>
+            Other players appear only by first name and last initial. We never
+            give an assistant anyone&apos;s email address, phone number, date of
+            birth or location, including your own contact details.
+          </li>
+          <li>
+            My Family profiles, children&apos;s details and progress, and coach
+            notes are not available to AI assistants.
+          </li>
+          <li>
+            If you ask for things near you, the assistant may send us a location
+            to search around. We use it for that search only and do not store it.
+          </li>
+        </ul>
+        <h3>What the assistant&apos;s provider does with it</h3>
+        <p>
+          Information we send to your assistant, and what you type to it, is
+          handled by the assistant&apos;s provider under that provider&apos;s own
+          privacy policy and terms, not this one. Review them before you connect.
+        </p>
+        <h3>What we keep</h3>
+        <ul>
+          <li>
+            A record of each connection (the assistant&apos;s name, the permissions
+            you approved and a hashed sign-in token). Access tokens last 1
+            hour, and a connection lasts up to 30 days before you sign in again.
+          </li>
+          <li>
+            A short activity log of which actions the assistant used and whether
+            they worked, kept for 90 days for security and support. It does not
+            contain your conversations with the assistant.
+          </li>
+          <li>Drafts of sessions or tournaments the assistant prepared, kept for 7 days.</li>
+          <li>
+            Results of actions the assistant took, kept for 30 days so a repeated
+            request is not carried out twice.
+          </li>
+          <li>
+            Your IP address, kept for a few minutes only, to limit sign-in
+            attempts and protect against abuse.
+          </li>
+        </ul>
+        <h3>Disconnecting</h3>
+        <p>
+          You can disconnect at any time from your assistant&apos;s settings.
+          Depending on the assistant, removing it there may not end the
+          connection on our side right away; it ends on its own within 30 days,
+          or email us at{" "}
+          <a href="mailto:contact@s2agloballlc.com">contact@s2agloballlc.com</a> and
+          we will end it immediately. When you delete your TournMate account, we
+          end your assistant connections and delete the records above within 30
+          days.
+        </p>
+
+        <h2>14. Changes to This Policy</h2>
         <p>
           We may update this Privacy Policy from time to time. The &quot;Last
           Updated&quot; date at the top of this page indicates when the policy
           was last revised.
         </p>
 
-        <h2>14. Contact Us</h2>
+        <h2>15. Contact Us</h2>
         <p>
           If you have any questions or concerns about this Privacy Policy, please
           contact us at:

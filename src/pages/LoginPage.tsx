@@ -10,13 +10,20 @@ import {
   isVerificationRequired,
 } from "../services/auth";
 import { useAuth } from "../hooks/useAuth";
+import { getMyPlayer } from "../services/api";
+import { auth } from "../services/firebase";
+import { isAllowedMcpReturn, pendingMcpReturn, returnToMcp } from "../services/mcpReturn";
 
 type Tab = "login" | "signup";
 
 export default function LoginPage() {
   const navigate = useNavigate();
   const { refreshPlayer } = useAuth();
-  const [tab, setTab] = useState<Tab>("login");
+  // ?mode=signup opens the Sign Up tab (used by the AI-assistant connect page).
+  const [tab, setTab] = useState<Tab>(() =>
+    new URLSearchParams(window.location.search).get("mode") === "signup" ? "signup" : "login");
+  // Only show the hand-off banner for a real TournMate connect page, never for any ?mcp_return value.
+  const fromMcp = !!pendingMcpReturn() || isAllowedMcpReturn(new URLSearchParams(window.location.search).get("mcp_return"));
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -26,6 +33,13 @@ export default function LoginPage() {
 
   async function afterAuth() {
     await refreshPlayer();
+    // Existing player who came from the AI-assistant connect page: go straight back.
+    const uid = auth.currentUser?.uid;
+    if (uid && pendingMcpReturn()) {
+      const p = await getMyPlayer(uid).catch(() => null);
+      if (p && returnToMcp()) return;
+      if (!p) { navigate("/profile-setup"); return; }
+    }
     navigate("/dashboard");
   }
 
@@ -143,6 +157,11 @@ export default function LoginPage() {
             ? "Sign in to your account"
             : "Create your account to get started"}
         </p>
+        {fromMcp && (
+          <div className="alert success">
+            Create your TournMate account here. When your profile is ready, we'll take you back to finish connecting your AI assistant.
+          </div>
+        )}
 
         <div className="auth-tabs">
           <button
