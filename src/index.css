@@ -1177,3 +1177,14 @@ a { text-decoration: none; color: inherit; }
   .guide-steps { gap: 16px; row-gap: 36px; }
   .guide-step .phone-mockup { max-width: 160px; }
 }
+
+/* Coach note page (/coach/:code) */
+.auth-card h1.coach-title { font-size: 1.4rem; text-align: left; margin-bottom: 2px; }
+.coach-title strong { color: var(--brand-purple); white-space: nowrap; }
+.coach-card .invite-sport { margin-bottom: 20px; }
+.coach-note { resize: vertical; min-height: 140px; font-family: inherit; line-height: 1.45; }
+.coach-count { font-size: 0.8rem; color: var(--gray-400); text-align: right; margin-top: 4px; }
+.coach-hint { font-size: 0.8rem; color: var(--gray-500); margin-top: 6px; }
+.coach-send { width: 100%; }
+.coach-send:disabled { opacity: 0.5; cursor: not-allowed; }
+.coach-card .alert { margin-bottom: 16px; }
