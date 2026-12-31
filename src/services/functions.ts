@@ -142,7 +142,9 @@ export interface CoachLinkPreview {
 /** Strips a pasted code / /coach/ link down to the bare code. */
 export function normalizeCoachCode(raw: string): string {
   const fromLink = raw.match(/\/coach\/([^/?#\s]+)/i);
-  return (fromLink ? fromLink[1] : raw).replace(/[^a-z0-9]/gi, "").toUpperCase();
+  // Same look-alike mapping as the server (O→0, I/L→1), so the 10-character check matches it.
+  return (fromLink ? fromLink[1] : raw).replace(/[^a-z0-9]/gi, "").toUpperCase()
+    .replace(/O/g, "0").replace(/[IL]/g, "1");
 }
 
 /** Works signed out (the coach has no account). */

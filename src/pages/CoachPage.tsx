@@ -64,7 +64,12 @@ export default function CoachPage() {
     meta.name = "robots";
     meta.content = "noindex, nofollow";
     document.head.appendChild(meta);
-    return () => meta.remove();
+    // Keep the code in this page's URL out of Referer headers.
+    const referrer = document.createElement("meta");
+    referrer.name = "referrer";
+    referrer.content = "no-referrer";
+    document.head.appendChild(referrer);
+    return () => { meta.remove(); referrer.remove(); };
   }, []);
 
   useEffect(() => {
