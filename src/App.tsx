@@ -13,6 +13,8 @@ import ProfileSetupPage from "./pages/ProfileSetupPage";
 import DashboardPage from "./pages/DashboardPage";
 import ProfilePage from "./pages/ProfilePage";
 import InvitePage from "./pages/InvitePage";
+import PremiumPage, { PremiumCanceledPage, PremiumSuccessPage } from "./pages/PremiumPage";
+import { peekReturnPath } from "./services/billing";
 import { useState, type ReactNode } from "react";
 import { captureMcpReturn, pendingMcpReturn, returnToMcp } from "./services/mcpReturn";
 
@@ -88,6 +90,8 @@ function RedirectIfAuthenticated({ children }: { children: ReactNode }) {
   if (user && needsEmailVerification(user)) return <Navigate to="/verify-email" replace />;
   // Already has a full profile and came from the AI-assistant connect page: offer to go back.
   if (user && player && pendingMcpReturn()) return <McpContinue />;
+  // Came from /premium (e.g. the app's "Get Premium" link): go back there.
+  if (user && player && peekReturnPath()) return <Navigate to={peekReturnPath() ?? "/dashboard"} replace />;
   if (user && player) return <Navigate to="/dashboard" replace />;
   if (user && !player) return <Navigate to="/profile-setup" replace />;
   return <>{children}</>;
@@ -172,6 +176,9 @@ function AppRoutes() {
             </ProfileGate>
           }
         />
+        <Route path="/premium" element={<PremiumPage />} />
+        <Route path="/premium/success" element={<PremiumSuccessPage />} />
+        <Route path="/premium/canceled" element={<PremiumCanceledPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
       <Footer />
