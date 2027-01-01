@@ -174,3 +174,48 @@ export function coachErrorMessage(err: unknown, fallback = "Something went wrong
   if (reason && COACH_ERROR_MESSAGES[reason]) return COACH_ERROR_MESSAGES[reason];
   return callableErrorMessage(err, fallback);
 }
+
+// ── Partner search: shared "looking for a partner" links ─────────────────
+
+/**
+ * `previewPartnerShare` result (adult posts only). Event facts and the
+ * post's division: never the poster's name, rating or anything about kids.
+ */
+export interface PartnerSharePreview {
+  sport: string;
+  eventName: string;
+  /** "YYYY-MM-DD" in the event's own calendar (outside events may have only this). */
+  dayKey: string | null;
+  /** Epoch milliseconds, when the event has a start time. */
+  startAt: number | null;
+  timeZone: string | null;
+  city: string | null;
+  divisionLabel: string;
+  gameType: "doubles" | "mixed" | string;
+  status: "open" | "closed" | "expired";
+  postId: string;
+}
+
+/** Strips a pasted code / /partner/ link down to the bare code (same look-alike mapping as the server). */
+export function normalizePartnerCode(raw: string): string {
+  const fromLink = raw.match(/\/partner\/([^/?#\s]+)/i);
+  return (fromLink ? fromLink[1] : raw).replace(/[^a-z0-9]/gi, "").toUpperCase()
+    .replace(/O/g, "0").replace(/[IL]/g, "1");
+}
+
+/** Works signed out. */
+export async function previewPartnerShare(code: string): Promise<PartnerSharePreview> {
+  const fn = httpsCallable<{ code: string }, PartnerSharePreview>(functions, "previewPartnerShare");
+  return (await fn({ code: normalizePartnerCode(code) })).data;
+}
+
+export const PARTNER_SHARE_ERROR_MESSAGES: Record<string, string> = {
+  SHARE_INVALID: "This link doesn't work any more. The player may have found a partner or closed the post.",
+  RATE_LIMITED: "Too many tries. Please wait a few minutes and try again.",
+};
+
+export function partnerShareErrorMessage(err: unknown, fallback = "Something went wrong. Please try again."): string {
+  const reason = callableErrorReason(err);
+  if (reason && PARTNER_SHARE_ERROR_MESSAGES[reason]) return PARTNER_SHARE_ERROR_MESSAGES[reason];
+  return callableErrorMessage(err, fallback);
+}

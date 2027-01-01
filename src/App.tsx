@@ -14,6 +14,7 @@ import DashboardPage from "./pages/DashboardPage";
 import ProfilePage from "./pages/ProfilePage";
 import InvitePage from "./pages/InvitePage";
 import CoachPage from "./pages/CoachPage";
+import PartnerSharePage from "./pages/PartnerSharePage";
 import { useState, type ReactNode } from "react";
 import { captureMcpReturn, pendingMcpReturn, returnToMcp } from "./services/mcpReturn";
 
@@ -133,6 +134,7 @@ function AppRoutes() {
         <Route path="/community-guidelines.html" element={<CommunityGuidelinesPage />} />
         <Route path="/invite/:code" element={<InvitePage />} />
         <Route path="/coach/:code" element={<CoachPage />} />
+        <Route path="/partner/:code" element={<PartnerSharePage />} />
         <Route path="/mcp" element={<StaticPage path="/mcp/index.html" />} />
         <Route
           path="/login"
